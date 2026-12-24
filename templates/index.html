@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RandomChat</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #151515;
+            color: white;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Username Screen */
+
+        #startScreen {
+            position: fixed;
+            inset: 0;
+            background: #151515;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .start-card {
+            text-align: center;
+            width: 90%;
+            max-width: 350px;
+        }
+
+        .start-card h1 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .start-card input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            background: #292929;
+            color: white;
+            margin: 20px 0;
+            font-size: 16px;
+        }
+
+        .start-card button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: #ffad36;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Main Chat */
+
+        #chatScreen {
+            height: 100vh;
+            display: none;
+            position: relative;
+        }
+
+        /* Match Found */
+
+        #matchArea {
+            position: absolute;
+            top: 30%;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            transform: translateY(-30%);
+        }
+
+        .avatars {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .avatar {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            border: 5px solid #777;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 55px;
+            background: #e66b79;
+        }
+
+        .avatar.second {
+            background: #079c83;
+            margin-left: -20px;
+        }
+
+        #matchTitle {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        #status {
+            color: #999;
+            font-size: 18px;
+        }
+
+        /* Messages */
+
+        #messages {
+            position: absolute;
+            bottom: 100px;
+            left: 0;
+            width: 100%;
+            padding: 20px 35px;
+            max-height: 35vh;
+            overflow-y: auto;
+        }
+
+        .message {
+            margin-bottom: 18px;
+            font-size: 17px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .message .name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .my-message {
+            text-align: right;
+            color: #fff;
+        }
+
+        .other-message {
+            text-align: left;
+            color: #fff;
+        }
+
+        /* Bottom Input */
+
+        .bottom-bar {
+            position: absolute;
+            bottom: 12px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 0 25px;
+        }
+
+        #skipButton {
+            width: 80px;
+            height: 80px;
+            border: none;
+            border-radius: 25px;
+            background: #ffad36;
+            color: #292929;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .input-area {
+            display: flex;
+            align-items: center;
+            background: #292929;
+            border-radius: 35px;
+            height: 80px;
+            padding: 0 25px;
+            flex: 1;
+        }
+
+        #messageInput {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: white;
+            font-size: 17px;
+        }
+
+        #sendButton {
+            border: none;
+            background: transparent;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        @media(max-width: 600px) {
+
+            #matchTitle {
+                font-size: 32px;
+            }
+
+            .avatar {
+                width: 85px;
+                height: 85px;
+                font-size: 40px;
+            }
+
+            #status {
+                font-size: 15px;
+            }
+
+            #messages {
+                padding: 15px;
+            }
+
+            .bottom-bar {
+                padding: 0 10px;
+                gap: 10px;
+            }
+
+            #skipButton {
+                width: 65px;
+                height: 65px;
+                border-radius: 20px;
+                font-size: 14px;
+            }
+
+            .input-area {
+                height: 65px;
+                padding: 0 15px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Start Screen -->
+
+    <div id="startScreen">
+
+        <div class="start-card">
+
+            <h1>RandomChat</h1>
+
+            <p>Chat with strangers around the world!</p>
+
+            <input type="text" id="username" placeholder="Enter your name">
+
+            <button onclick="startChat()">Start Chat</button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Chat Screen -->
+
+    <div id="chatScreen">
+
+        <div id="matchArea">
+
+            <div class="avatars">
+
+                <div class="avatar">😊</div>
+
+                <div class="avatar second">🙂</div>
+
+            </div>
+
+            <h1 id="matchTitle">Finding Stranger...</h1>
+
+            <p id="status">Please wait for a match.</p>
+
+        </div>
+
+
+        <div id="messages"></div>
+
+
+        <div class="bottom-bar">
+
+            <button id="skipButton" onclick="nextStranger()" disabled>
+                SKIP
+            </button>
+
+            <div class="input-area">
+
+                <input
+                    type="text"
+                    id="messageInput"
+                    placeholder="Send a message..."
+                    disabled
+                >
+
+                <button id="sendButton" onclick="sendMessage()" disabled>
+                    ➤
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+
+    <script>
+
+        const socket = io();
+
+        let isMatched = false;
+
+        function startChat() {
+
+            let username = document.getElementById("username").value;
+
+            if (username.trim() === "") {
+                alert("Please enter your name!");
+                return;
+            }
+
+            document.getElementById("startScreen").style.display = "none";
+            document.getElementById("chatScreen").style.display = "block";
+
+            socket.emit("find_stranger");
+
+        }
+
+
+        function nextStranger() {
+
+            if (!isMatched) return;
+
+            isMatched = false;
+
+            document.getElementById("messages").innerHTML = "";
+
+            document.getElementById("matchTitle").innerText =
+                "Finding Stranger...";
+
+            document.getElementById("status").innerText =
+                "Please wait for a new match.";
+
+            setChatEnabled(false);
+
+            socket.emit("next_stranger");
+
+        }
+
+
+        function setChatEnabled(enabled) {
+
+            document.getElementById("messageInput").disabled = !enabled;
+            document.getElementById("sendButton").disabled = !enabled;
+            document.getElementById("skipButton").disabled = !enabled;
+
+        }
+
+
+        function sendMessage() {
+
+            let input = document.getElementById("messageInput");
+
+            let username = document.getElementById("username").value;
+
+            let message = input.value;
+
+            if (isMatched && message.trim() !== "") {
+
+                socket.emit("chat_message", {
+                    username: username,
+                    message: message
+                });
+
+                input.value = "";
+
+            }
+
+        }
+
+
+        document.getElementById("messageInput").addEventListener(
+            "keydown", function(event) {
+
+                if (event.key === "Enter") {
+                    sendMessage();
+                }
+
+            }
+        );
+
+
+        socket.on("waiting", function() {
+
+            document.getElementById("matchTitle").innerText =
+                "Looking for someone...";
+
+            document.getElementById("status").innerText =
+                "Waiting for a stranger.";
+
+        });
+
+
+        socket.on("matched", function() {
+
+            isMatched = true;
+
+            document.getElementById("matchTitle").innerText =
+                "Match found!";
+
+            document.getElementById("status").innerText =
+                "You are now chatting with a stranger. Say hi!";
+
+            setChatEnabled(true);
+
+        });
+
+
+        socket.on("chat_message", function(data) {
+
+            let messageBox = document.createElement("div");
+
+            messageBox.classList.add("message");
+
+            if (data.sender === socket.id) {
+
+                messageBox.classList.add("my-message");
+
+            } else {
+
+                messageBox.classList.add("other-message");
+
+            }
+
+            let name = document.createElement("div");
+            name.classList.add("name");
+            name.textContent = data.username;
+
+            let text = document.createElement("div");
+            text.textContent = data.message;
+
+            messageBox.appendChild(name);
+            messageBox.appendChild(text);
+
+            document.getElementById("messages").appendChild(messageBox);
+
+            document.getElementById("messages").scrollTop =
+                document.getElementById("messages").scrollHeight;
+
+        });
+
+
+        socket.on("partner_left", function() {
+
+            isMatched = false;
+
+            document.getElementById("matchTitle").innerText =
+                "Stranger disconnected";
+
+            document.getElementById("status").innerText =
+                "Start Chat again to find someone new.";
+
+            setChatEnabled(false);
+
+        });
+
+    </script>
+
+</body>
+</html>
