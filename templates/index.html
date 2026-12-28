@@ -1,11 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
     <title>RandomChat</title>
 
     <style>
@@ -15,24 +13,24 @@
             box-sizing: border-box;
         }
 
+        html,
         body {
-            background: #151515;
-            color: white;
+            background: #141414;
+            color: #ffffff;
             font-family: Arial, sans-serif;
             height: 100dvh;
             overflow: hidden;
         }
 
-        /* Username Screen */
-
+        /* Start Screen */
         #startScreen {
             position: fixed;
             inset: 0;
-            background: #151515;
+            background: #141414;
             display: flex;
             justify-content: center;
             align-items: center;
-            z-index: 10;
+            z-index: 20;
         }
 
         .start-card {
@@ -43,7 +41,12 @@
 
         .start-card h1 {
             font-size: 35px;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
+        }
+
+        .start-card p {
+            color: #a3a3a3;
+            font-size: 15px;
         }
 
         .start-card input {
@@ -51,10 +54,11 @@
             padding: 15px;
             border-radius: 12px;
             border: none;
-            background: #292929;
-            color: white;
+            background: #262626;
+            color: #ffffff;
             margin: 20px 0;
             font-size: 16px;
+            outline: none;
         }
 
         .start-card button {
@@ -63,121 +67,223 @@
             border: none;
             border-radius: 12px;
             background: #ffad36;
+            color: #141414;
             font-size: 17px;
             font-weight: bold;
             cursor: pointer;
         }
 
-        /* Main Chat */
-
+        /* Main Chat Flex Layout */
         #chatScreen {
             height: 100dvh;
             display: none;
+            flex-direction: column;
+            background: #141414;
+        }
+
+        /* Top Header */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            background: #191919;
+            border-bottom: 1px solid #262626;
+            flex-shrink: 0;
+        }
+
+        .top-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 8px;
             position: relative;
         }
 
-        /* Match Found */
+        .badge {
+            position: absolute;
+            top: 0;
+            right: -2px;
+            background: #ef4444;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: bold;
+            min-width: 16px;
+            height: 16px;
+            border-radius: 999px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+
+        .partner-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #8b5cf6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .partner-name {
+            font-size: 15px;
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Scrollable Chat Body */
+        .chat-body {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 18px 16px;
+            display: flex;
+            flex-direction: column;
+        }
 
         #matchArea {
-            position: absolute;
-            top: 30%;
-            left: 0;
-            width: 100%;
             text-align: center;
-            transform: translateY(-30%);
+            margin: 18px auto 24px;
+            flex-shrink: 0;
         }
 
         .avatars {
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-bottom: 25px;
+            margin-bottom: 16px;
         }
 
         .avatar {
-            width: 115px;
-            height: 115px;
+            width: 96px;
+            height: 96px;
             border-radius: 50%;
-            border: 5px solid #777;
+            border: 4px solid #525252;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 55px;
-            background: #e66b79;
+            font-size: 46px;
+            background: #f3e8a8;
         }
 
         .avatar.second {
-            background: #079c83;
-            margin-left: -20px;
+            background: #7c5dfa;
+            margin-left: -18px;
         }
 
         #matchTitle {
-            font-size: 42px;
-            margin-bottom: 12px;
+            font-size: 32px;
+            margin-bottom: 8px;
         }
 
         #status {
-            color: #999;
-            font-size: 18px;
+            color: #a3a3a3;
+            font-size: 15px;
         }
 
-        /* Messages */
+        #status strong {
+            color: #38bdf8;
+            font-weight: 600;
+        }
+
+        .date-pill {
+            align-self: center;
+            background: #262626;
+            color: #d4d4d4;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
 
         #messages {
-            position: absolute;
-            bottom: 100px;
-            left: 0;
-            width: 100%;
-            padding: 20px 35px;
-            max-height: 35vh;
-            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
         }
 
         .message {
-            margin-bottom: 18px;
-            font-size: 17px;
-            line-height: 1.5;
+            max-width: 82%;
+            font-size: 16px;
+            line-height: 1.45;
             overflow-wrap: anywhere;
+        }
+
+        .message .meta {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 4px;
+            font-size: 13px;
         }
 
         .message .name {
             font-weight: bold;
-            margin-bottom: 5px;
+            color: #e5e5e5;
+        }
+
+        .message .time {
+            color: #8e8e93;
+            font-size: 11px;
         }
 
         .my-message {
+            align-self: flex-end;
             text-align: right;
-            color: #fff;
+        }
+
+        .my-message .meta {
+            justify-content: flex-end;
         }
 
         .other-message {
+            align-self: flex-start;
             text-align: left;
-            color: #fff;
         }
 
-        /* Bottom Input */
-
+        /* Bottom Bar (Matches Reference) */
         .bottom-bar {
-            position: fixed;
-            bottom: calc(16px + env(safe-area-inset-bottom));
-            left: 0;
-            width: 100%;
             display: flex;
             align-items: center;
-            gap: 15px;
-            padding: 0 25px;
-            z-index: 5;
+            gap: 10px;
+            padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+            background: #141414;
+            border-top: 1px solid #222222;
+            flex-shrink: 0;
         }
 
         #skipButton {
-            width: 80px;
-            height: 80px;
+            height: 54px;
+            padding: 0 18px;
             border: none;
-            border-radius: 25px;
-            background: #2563eb;
-            color: #292929;
-            font-size: 17px;
-            font-weight: bold;
+            border-radius: 27px;
+            background: #ffad36;
+            color: #141414;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
             cursor: pointer;
             flex-shrink: 0;
         }
@@ -185,313 +291,275 @@
         .input-area {
             display: flex;
             align-items: center;
-            background: #292929;
-            border-radius: 35px;
-            height: 80px;
-            padding: 0 25px;
+            gap: 8px;
+            background: #262626;
+            border-radius: 27px;
+            height: 54px;
+            padding: 0 14px;
             flex: 1;
+            min-width: 0;
         }
 
         #messageInput {
-            width: 100%;
+            flex: 1;
+            min-width: 0;
             border: none;
             outline: none;
             background: transparent;
-            color: white;
-            font-size: 17px;
+            color: #ffffff;
+            font-size: 16px;
         }
 
         #sendButton {
             border: none;
             background: transparent;
-            color: white;
-            font-size: 30px;
+            color: #ffffff;
+            font-size: 22px;
             cursor: pointer;
+            padding: 4px;
+            line-height: 1;
         }
 
         button:disabled {
-            opacity: 0.5;
+            opacity: 0.45;
             cursor: not-allowed;
         }
 
-        @media(max-width: 600px) {
+        @media (max-width: 600px) {
+            .avatar {
+                width: 82px;
+                height: 82px;
+                font-size: 38px;
+            }
 
             #matchTitle {
-                font-size: 32px;
-            }
-
-            .avatar {
-                width: 85px;
-                height: 85px;
-                font-size: 40px;
-            }
-
-            #status {
-                font-size: 15px;
-            }
-
-            #messages {
-                padding: 15px;
-                bottom: calc(130px + env(safe-area-inset-bottom));
-            }
-
-            .bottom-bar {
-                padding: 0 10px;
-                gap: 10px;
-                bottom: cale(50px +env(safe-area-inset-bottom));
+                font-size: 28px;
             }
 
             #skipButton {
-                width: 65px;
-                height: 65px;
-                border-radius: 20px;
-                font-size: 14px;
-                background: #2563eb;
+                height: 50px;
+                padding: 0 15px;
+                font-size: 13px;
             }
 
             .input-area {
-                height: 65px;
-                padding: 0 15px;
+                height: 50px;
+                padding: 0 12px;
             }
         }
-
     </style>
 </head>
 
 <body>
 
     <!-- Start Screen -->
-
     <div id="startScreen">
-
         <div class="start-card">
-
             <h1>RandomChat</h1>
-
             <p>Chat with strangers around the world!</p>
-
-            <input type="text" id="username" placeholder="Enter your name">
-
+            <input type="text" id="username" placeholder="Enter your name" maxlength="24">
             <button onclick="startChat()">Start Chat</button>
-
         </div>
-
     </div>
-
 
     <!-- Chat Screen -->
-
     <div id="chatScreen">
+        <header class="top-bar">
+            <div class="top-left">
+                <button class="icon-btn" onclick="leaveToStart()" title="Back">
+                    ←
+                    <span class="badge" id="unreadBadge">1</span>
+                </button>
+                <div class="partner-avatar" id="headerAvatar">🙂</div>
+                <div class="partner-name" id="headerPartner">Stranger</div>
+            </div>
+            <div class="top-actions">
+                <button class="icon-btn" onclick="reportStranger()" title="Report">⚑</button>
+                <button class="icon-btn" onclick="nextStranger()" title="Skip / Close">✕</button>
+            </div>
+        </header>
 
-        <div id="matchArea">
-
-            <div class="avatars">
-
-                <div class="avatar">😊</div>
-
-                <div class="avatar second">🙂</div>
-
+        <main class="chat-body" id="chatBody">
+            <div id="matchArea">
+                <div class="avatars">
+                    <div class="avatar">😊</div>
+                    <div class="avatar second">🙂</div>
+                </div>
+                <h1 id="matchTitle">Finding Stranger...</h1>
+                <p id="status">Please wait for a match.</p>
             </div>
 
-            <h1 id="matchTitle">Finding Stranger...</h1>
-
-            <p id="status">Please wait for a match.</p>
-
-        </div>
-
-
-        <div id="messages"></div>
-
+            <div class="date-pill" id="datePill" style="display: none;"></div>
+            <div id="messages"></div>
+        </main>
 
         <div class="bottom-bar">
-
-            <button id="skipButton" onclick="nextStranger()" disabled>
-                SKIP
-            </button>
-
+            <button id="skipButton" onclick="nextStranger()" disabled>SKIP</button>
             <div class="input-area">
-
-                <input
-                    type="text"
-                    id="messageInput"
-                    placeholder="Send a message..."
-                    disabled
-                >
-
-                <button id="sendButton" onclick="sendMessage()" disabled>
-                    ➤
-                </button>
-
+                <input type="text" id="messageInput" placeholder="Message" disabled>
+                <button id="sendButton" onclick="sendMessage()" disabled>➤</button>
             </div>
-
         </div>
-
     </div>
 
-
     <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
-
     <script>
-
         const socket = io();
-
         let isMatched = false;
+        let unreadCount = 0;
+
+        function formatTime() {
+            return new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+        }
+
+        function formatTodayLabel() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, "0");
+            const mm = String(now.getMinutes()).padStart(2, "0");
+            return `Today ${hh}:${mm}`;
+        }
+
+        function setUnread(count) {
+            unreadCount = count;
+            const badge = document.getElementById("unreadBadge");
+            if (unreadCount > 0) {
+                badge.textContent = unreadCount;
+                badge.style.display = "flex";
+            } else {
+                badge.style.display = "none";
+            }
+        }
 
         function startChat() {
-
-            let username = document.getElementById("username").value;
-
-            if (username.trim() === "") {
+            const username = document.getElementById("username").value.trim();
+            if (!username) {
                 alert("Please enter your name!");
                 return;
             }
 
             document.getElementById("startScreen").style.display = "none";
-            document.getElementById("chatScreen").style.display = "block";
-
+            document.getElementById("chatScreen").style.display = "flex";
+            document.getElementById("headerPartner").textContent = "Finding stranger...";
+            setUnread(0);
             socket.emit("find_stranger");
-
         }
 
+        function leaveToStart() {
+            isMatched = false;
+            setChatEnabled(false);
+            document.getElementById("chatScreen").style.display = "none";
+            document.getElementById("startScreen").style.display = "flex";
+        }
+
+        function reportStranger() {
+            if (!isMatched) return;
+            alert("Reported. Finding someone new...");
+            nextStranger();
+        }
 
         function nextStranger() {
-
             if (!isMatched) return;
 
             isMatched = false;
-
             document.getElementById("messages").innerHTML = "";
-
-            document.getElementById("matchTitle").innerText =
-                "Finding Stranger...";
-
-            document.getElementById("status").innerText =
-                "Please wait for a new match.";
-
+            document.getElementById("datePill").style.display = "none";
+            document.getElementById("headerPartner").textContent = "Finding stranger...";
+            document.getElementById("matchTitle").innerText = "Finding Stranger...";
+            document.getElementById("status").innerText = "Please wait for a new match.";
             setChatEnabled(false);
-
             socket.emit("next_stranger");
-
         }
 
-
         function setChatEnabled(enabled) {
-
             document.getElementById("messageInput").disabled = !enabled;
             document.getElementById("sendButton").disabled = !enabled;
             document.getElementById("skipButton").disabled = !enabled;
-
         }
-
 
         function sendMessage() {
+            const input = document.getElementById("messageInput");
+            const username = document.getElementById("username").value.trim();
+            const message = input.value.trim();
 
-            let input = document.getElementById("messageInput");
-
-            let username = document.getElementById("username").value;
-
-            let message = input.value;
-
-            if (isMatched && message.trim() !== "") {
-
-                socket.emit("chat_message", {
-                    username: username,
-                    message: message
-                });
-
+            if (isMatched && message) {
+                socket.emit("chat_message", { username, message });
                 input.value = "";
-
             }
-
         }
 
-
-        document.getElementById("messageInput").addEventListener(
-            "keydown", function(event) {
-
-                if (event.key === "Enter") {
-                    sendMessage();
-                }
-
+        document.getElementById("messageInput").addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                sendMessage();
             }
-        );
-
-
-        socket.on("waiting", function() {
-
-            document.getElementById("matchTitle").innerText =
-                "Looking for someone...";
-
-            document.getElementById("status").innerText =
-                "Waiting for a stranger.";
-
         });
 
+        socket.on("waiting", function () {
+            document.getElementById("headerPartner").textContent = "Looking...";
+            document.getElementById("matchTitle").innerText = "Looking for someone...";
+            document.getElementById("status").innerText = "Waiting for a stranger.";
+        });
 
-        socket.on("matched", function() {
-
+        socket.on("matched", function (data) {
             isMatched = true;
-
-            document.getElementById("matchTitle").innerText =
-                "Match found!";
-
-            document.getElementById("status").innerText =
-                "You are now chatting with a stranger. Say hi!";
-
+            const partnerName = (data && data.username) ? data.username : "Stranger";
+            document.getElementById("headerPartner").textContent = partnerName;
+            document.getElementById("matchTitle").innerText = "Match found!";
+            document.getElementById("status").innerHTML = `You are now chatting with <strong>${partnerName}</strong>. Say hi!`;
             setChatEnabled(true);
-
         });
 
+        socket.on("chat_message", function (data) {
+            const datePill = document.getElementById("datePill");
+            if (datePill.style.display === "none") {
+                datePill.textContent = formatTodayLabel();
+                datePill.style.display = "inline-flex";
+            }
 
-        socket.on("chat_message", function(data) {
-
-            let messageBox = document.createElement("div");
-
+            const messageBox = document.createElement("div");
             messageBox.classList.add("message");
 
-            if (data.sender === socket.id) {
+            const isMine = data.sender === socket.id;
+            messageBox.classList.add(isMine ? "my-message" : "other-message");
 
-                messageBox.classList.add("my-message");
+            const meta = document.createElement("div");
+            meta.classList.add("meta");
 
-            } else {
-
-                messageBox.classList.add("other-message");
-
-            }
-
-            let name = document.createElement("div");
+            const name = document.createElement("span");
             name.classList.add("name");
-            name.textContent = data.username;
+            name.textContent = data.username || "Stranger";
 
-            let text = document.createElement("div");
+            const time = document.createElement("span");
+            time.classList.add("time");
+            time.textContent = formatTime();
+
+            meta.appendChild(name);
+            meta.appendChild(time);
+
+            const text = document.createElement("div");
             text.textContent = data.message;
 
-            messageBox.appendChild(name);
+            messageBox.appendChild(meta);
             messageBox.appendChild(text);
 
-            document.getElementById("messages").appendChild(messageBox);
+            const messagesEl = document.getElementById("messages");
+            messagesEl.appendChild(messageBox);
 
-            document.getElementById("messages").scrollTop =
-                document.getElementById("messages").scrollHeight;
+            const chatBody = document.getElementById("chatBody");
+            chatBody.scrollTop = chatBody.scrollHeight;
 
+            if (!isMine && document.hidden) {
+                setUnread(unreadCount + 1);
+            }
         });
 
-
-        socket.on("partner_left", function() {
-
+        socket.on("partner_left", function () {
             isMatched = false;
-
-            document.getElementById("matchTitle").innerText =
-                "Stranger disconnected";
-
-            document.getElementById("status").innerText =
-                "Start Chat again to find someone new.";
-
+            document.getElementById("headerPartner").textContent = "Disconnected";
+            document.getElementById("matchTitle").innerText = "Stranger disconnected";
+            document.getElementById("status").innerText = "Tap SKIP to find someone new.";
             setChatEnabled(false);
-
         });
-
     </script>
-
 </body>
+
 </html>
