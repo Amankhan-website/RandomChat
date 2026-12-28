@@ -19,7 +19,7 @@
             background: #151515;
             color: white;
             font-family: Arial, sans-serif;
-            height: 100vh;
+            height: 100dvh;
             overflow: hidden;
         }
 
@@ -71,7 +71,7 @@
         /* Main Chat */
 
         #chatScreen {
-            height: 100vh;
+            height: 100dvh;
             display: none;
             position: relative;
         }
@@ -158,14 +158,15 @@
         /* Bottom Input */
 
         .bottom-bar {
-            position: absolute;
-            bottom: 12px;
+            position: fixed;
+            bottom: calc(16px + env(safe-area-inset-botton));
             left: 0;
             width: 100%;
             display: flex;
             align-items: center;
             gap: 15px;
             padding: 0 25px;
+            z-index: 5;
         }
 
         #skipButton {
