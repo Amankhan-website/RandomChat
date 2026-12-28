@@ -159,7 +159,7 @@
 
         .bottom-bar {
             position: fixed;
-            bottom: calc(16px + env(safe-area-inset-botton));
+            bottom: calc(16px + env(safe-area-inset-bottom));
             left: 0;
             width: 100%;
             display: flex;
@@ -232,12 +232,13 @@
 
             #messages {
                 padding: 15px;
+                bottom: calc(130px + env(safe-area-inset-bottom));
             }
 
             .bottom-bar {
                 padding: 0 10px;
                 gap: 10px;
-                bottom: 50px
+                bottom: cale(50px +env(safe-area-inset-bottom));
             }
 
             #skipButton {
