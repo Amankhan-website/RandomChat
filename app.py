@@ -1,5 +1,5 @@
 
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request,Response
 from flask_socketio import SocketIO, join_room, emit
 
 app = Flask(__name__)
@@ -13,6 +13,27 @@ user_partners = {}
 @app.route("/")
 def home():
     return render_template("index.html")
+
+@app.route("/sitemap.xml")
+def sitemap():
+    xml = """<?xml version="1.0" encoding="UTF-8"?>
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+        <url>
+            <loc>https://randomchat-mxxa.onrender.com/</loc>
+        </url>
+    </urlset>"""
+
+    return Response(xml, mimetype="application/xml")
+
+
+@app.route("/robots.txt")
+def robots():
+    text = """User-agent: *
+Allow: /
+
+Sitemap: https://randomchat-mxxa.onrender.com/sitemap.xml"""
+
+    return Response(text, mimetype="text/plain")
 
 
 def find_partner(sid):
