@@ -566,6 +566,8 @@
             document.getElementById("matchTitle").innerText = "Stranger disconnected";
             document.getElementById("status").innerText = "Tap SKIP to find someone new.";
             setChatEnabled(false);
+            document.getElementById("skipButton").disabled = false;
+            isMatched = true;
         });
     </script>
 </body>
