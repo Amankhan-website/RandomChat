@@ -97,6 +97,9 @@ def handle_message(data):
             "sender": sid
         }, room=room)
 
+@socketio.on("next_stranger_stop")
+def handle_stop():
+    leave_chat(request.sid) 
 
 @socketio.on("disconnect")
 def handle_disconnect():

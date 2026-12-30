@@ -444,9 +444,16 @@
             setUnread(0);
             socket.emit("find_stranger");
         }
+        function clearChat() {
+            document.getElementById("messages").innerHTML = "";
+            document.getElementById("datePill").style.display = "none";
+        }
+
 
         function leaveToStart() {
             isMatched = false;
+            clearChat();
+            socket.emit("next_stranger_stop");
             setChatEnabled(false);
             document.getElementById("chatScreen").style.display = "none";
             document.getElementById("startScreen").style.display = "flex";
