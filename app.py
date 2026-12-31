@@ -8,6 +8,12 @@ socketio = SocketIO(app, cors_allowed_origins="*")
 waiting_user = None
 user_rooms = {}
 user_partners = {}
+usernames = {}
+
+
+def save_name(sid, data):
+    name = data.get("username") if isinstance(data, dict) else None
+    usernames[sid] = str(name or "").strip()[:24] or "Stranger"
 
 
 @app.route("/")
@@ -63,8 +69,9 @@ def find_partner(sid):
             user_partners[sid] = partner
             user_partners[partner] = sid
 
-            socketio.emit("matched", to=sid)
-            socketio.emit("matched", to=partner)
+           
+            socketio.emit("matched", {"username": usernames.get(partner, "Stranger")}, to=sid)
+            socketio.emit("matched", {"username": usernames.get(sid, "Stranger")}, to=partner)
 
         else:
             find_partner(sid)
@@ -89,20 +96,17 @@ def leave_chat(sid):
 
 
 @socketio.on("find_stranger")
-def handle_find():
-
-    sid = request.sid
-    find_partner(sid)
+def handle_find(data=None):
+    save_name(request.sid, data)
+    find_partner(request.sid)
 
 
 @socketio.on("next_stranger")
-def handle_next():
-
+def handle_next(data=None):
     sid = request.sid
-
+    save_name(sid, data)
     leave_chat(sid)
     find_partner(sid)
-
 
 @socketio.on("chat_message")
 def handle_message(data):
