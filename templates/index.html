@@ -406,6 +406,10 @@
             <button id="skipButton" onclick="nextStranger()" disabled>SKIP</button>
             <div class="input-area">
                 <input type="text" id="messageInput" placeholder="Message" disabled>
+                <button type="button" id="emojiButton" onclick="toggleEmoji()"
+                    style="background:transparent; border:none; font-size:22px; cursor:pointer;">😊</button>
+                <emoji-picker id="emojiPicker"
+                    style="display:none; position:fixed; bottom:85px; right:10px; max-width:95vw; z-index:15;"></emoji-picker>
                 <button id="sendButton" onclick="sendMessage()" disabled>➤</button>
             </div>
         </div>
@@ -590,6 +594,25 @@
             setChatEnabled(false);
             document.getElementById("skipButton").disabled = false;
             isMatched = true;
+        });
+    </script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/emoji-picker-element@1.21.3/index.js"></script>
+    <script>
+        const picker = document.getElementById("emojiPicker");
+        const msgInput = document.getElementById("messageInput");
+
+        function toggleEmoji() {
+            if (msgInput.disabled) return;
+            picker.style.display = picker.style.display === "none" ? "flex" : "none";
+        }
+
+        picker.addEventListener("emoji-click", function (event) {
+            if (msgInput.disabled) return;
+            msgInput.value += event.detail.unicode;
+        });
+
+        document.getElementById("chatBody").addEventListener("click", function () {
+            picker.style.display = "none";
         });
     </script>
 </body>
