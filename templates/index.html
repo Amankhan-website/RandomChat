@@ -349,6 +349,12 @@
                 padding: 0 12px;
             }
         }
+
+        #headerPartner,
+        .other-message .name {
+            color: #facc15;
+            font-weight: bold;
+        }
     </style>
 </head>
 
@@ -488,7 +494,7 @@
             document.getElementById("matchTitle").innerText = "Finding Stranger...";
             document.getElementById("status").innerText = "Please wait for a new match.";
             setChatEnabled(false);
-           socket.emit("next_stranger", { username: document.getElementById("username").value.trim() });
+            socket.emit("next_stranger", { username: document.getElementById("username").value.trim() });
         }
 
         function setChatEnabled(enabled) {
