@@ -349,12 +349,6 @@
                 padding: 0 12px;
             }
         }
-
-        #headerPartner,
-        .other-message .name {
-            color: #facc15;
-            font-weight: bold;
-        }
     </style>
 </head>
 
@@ -531,7 +525,10 @@
             const partnerName = (data && data.username) ? data.username : "Stranger";
             document.getElementById("headerPartner").textContent = partnerName;
             document.getElementById("matchTitle").innerText = "Match found!";
-            document.getElementById("status").textContent = "You are now chatting with " + partnerName + ". Say hi!";
+            const strong = document.createElement("strong");
+            strong.textContent = partnerName;
+            strong.style.color = "#facc15";
+            document.getElementById("status").replaceChildren("You are now chatting with ", strong, ". Say hi!");
             setChatEnabled(true);
         });
 
