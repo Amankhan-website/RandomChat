@@ -6,6 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
     <title>RandomChat</title>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;800&display=swap" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="/static/logo.svg?v=1">
 
     <style>
@@ -355,6 +356,45 @@
             scrollbar-width: thin;
             scrollbar-color: #737373 #1f1f1f;
         }
+
+        #startScreen {
+            flex-wrap: wrap;
+            align-content: safe center;
+            gap: 30px 120px;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .hero {
+            position: relative;
+            max-width: 560px;
+        }
+
+        .hero h2 {
+            font-size: 52px;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            color: #a3a3a3;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 800px) {
+            .hero {
+                text-align: center;
+            }
+
+            .hero h2 {
+                font-size: 30px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+        }
     </style>
 </head>
 
@@ -362,6 +402,11 @@
 
     <!-- Start Screen -->
     <div id="startScreen">
+        <div class="hero">
+            <h2>Talk to strangers,<br>Make friends!</h2>
+            <p>Meet new people from anywhere, one on one. Just pick a name and say hi.</p>
+        </div>
+
         <div class="start-card">
             <img src="/static/logo.svg" alt="RandomChat logo" style="width:100px; height:100px; margin-bottom:12px;">
             <h1>RandomChat</h1>
@@ -370,7 +415,6 @@
             <button onclick="startChat()">Start Chat</button>
         </div>
     </div>
-
     <!-- Chat Screen -->
     <div id="chatScreen">
         <header class="top-bar">
