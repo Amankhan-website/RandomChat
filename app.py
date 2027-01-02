@@ -126,6 +126,12 @@ def handle_message(data):
 def handle_stop():
     leave_chat(request.sid) 
 
+@socketio.on("typing")
+def handle_typing():
+    partner = user_partners.get(request.sid)
+
+    if partner:
+        socketio.emit("typing", to=partner)
 @socketio.on("disconnect")
 def handle_disconnect():
 
