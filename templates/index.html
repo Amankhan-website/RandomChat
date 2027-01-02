@@ -674,6 +674,52 @@
         beep(1175, 0.15);
     });
 </script>
+<script>
+    const skipBtn = document.getElementById("skipButton");
+
+    function showEnded(title) {
+        isMatched = false;
+        setChatEnabled(false);
+        skipBtn.textContent = "NEW";
+        skipBtn.disabled = false;
+        document.getElementById("headerPartner").textContent = "Disconnected";
+        document.getElementById("matchTitle").textContent = title;
+        document.getElementById("status").textContent = "Tap NEW to find someone new.";
+    }
+
+    nextStranger = function () {
+        if (skipBtn.textContent.trim() === "NEW") {
+            skipBtn.textContent = "SKIP";
+            skipBtn.disabled = true;
+            document.getElementById("messages").innerHTML = "";
+            document.getElementById("datePill").style.display = "none";
+            document.getElementById("headerPartner").textContent = "Finding stranger...";
+            document.getElementById("matchTitle").textContent = "Finding Stranger...";
+            document.getElementById("status").textContent = "Please wait for a new match.";
+            socket.emit("next_stranger", { username: document.getElementById("username").value.trim() });
+        } else if (isMatched) {
+            socket.emit("next_stranger_stop");
+            showEnded("Chat ended");
+        }
+    };
+
+    socket.on("partner_left", function () { showEnded("Stranger disconnected"); });
+    socket.on("disconnect", function () { showEnded("Connection lost"); });
+    socket.on("waiting", function () { skipBtn.textContent = "SKIP"; });
+    socket.on("matched", function () { skipBtn.textContent = "SKIP"; });
+</script>
+<script>
+    document.addEventListener("keydown", function (event) {
+        if (event.key !== "Escape" || event.repeat) return;
+
+        const chatOpen = document.getElementById("chatScreen").style.display === "flex";
+        const button = document.getElementById("skipButton");
+
+        if (chatOpen && !button.disabled) {
+            nextStranger();
+        }
+    });
+</script>
 </body>
 
 </html>
