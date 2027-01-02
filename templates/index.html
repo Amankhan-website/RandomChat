@@ -644,6 +644,36 @@
     socket.on("partner_left", hideTyping);
     socket.on("matched", hideTyping);
 </script>
+<script>
+    let audioCtx;
+
+    // Start Chat dabate hi sound ki permission mil jati hai
+    document.addEventListener("click", function () {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        audioCtx.resume();
+    });
+
+    function beep(freq, delay) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const start = audioCtx.currentTime + delay;
+
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.2, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.3);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(start);
+        osc.stop(start + 0.3);
+    }
+
+    socket.on("matched", function () {
+        if (!audioCtx) return;
+        beep(880, 0);
+        beep(1175, 0.15);
+    });
+</script>
 </body>
 
 </html>
